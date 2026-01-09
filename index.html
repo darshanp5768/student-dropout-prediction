@@ -1,0 +1,71 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dropout Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎓 Student Success Predictor</h1>
+            <p>Identify at-risk students with AI-powered analysis</p>
+        </header>
+
+        <div class="card prediction-card">
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="grades">Average Grades (0-100)</label>
+                    <input type="range" id="grades" min="0" max="100" value="75">
+                    <span class="value-display" id="grades-value">75</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="absences">Absences This Term</label>
+                    <input type="number" id="absences" min="0" value="5">
+                </div>
+
+                <div class="input-group">
+                    <label for="student-name">Student Name</label>
+                    <input type="text" id="student-name" placeholder="Enter student name">
+                </div>
+
+                <button id="predict-btn" class="predict-button">
+                    <span class="button-text">Analyze Student</span>
+                    <div class="button-loader hidden"></div>
+                </button>
+            </div>
+
+            <div id="result-container" class="result-container hidden">
+                <div class="result-header">
+                    <h2 id="student-name-display"></h2>
+                    <div id="risk-meter" class="risk-meter">
+                        <div class="meter-fill"></div>
+                        <div class="risk-labels">
+                            <span>Low Risk</span>
+                            <span>High Risk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="interpretation" class="interpretation">
+                    <!-- Filled by JavaScript -->
+                </div>
+
+                <div class="suggestions">
+                    <h3>Recommended Actions</h3>
+                    <ul id="suggestions-list">
+                        <!-- Filled by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/anime.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
